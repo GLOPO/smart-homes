@@ -3,13 +3,15 @@ import bcrypt from "bcryptjs";
 import errorHandler from "../utils/error.js";
 import jwt from "jsonwebtoken";
 
-const isProduction = process.env.NODE_ENV === "production";
+// Always use secure cookies since we're on HTTPS
 const cookieOptions = {
   httpOnly: true,
-  secure: isProduction, // true in production (HTTPS), false in development (HTTP)
-  sameSite: isProduction ? "none" : "lax",
+  secure: true,
+  sameSite: "none",
   maxAge: 3600000, // 1 hour
 };
+
+console.log("cookieOptions:", cookieOptions);
 
 export const signup = async (req, res, next) => {
   const { username, email, password } = req.body;

@@ -38,8 +38,8 @@ export default function CreateListing() {
 
   useEffect(() => {
     const fetchListing = async () => {
-      const listingId = params.listingId;
-      const res = await fetch(`${API_BASE_URL}/api/listing/get/${listingId}`);
+      if (!params.listingId) return;
+      const res = await fetch(`${API_BASE_URL}/api/listing/get/${params.listingId}`);
       const data = await res.json();
       if (data.success === false) {
         console.log(data.message);
@@ -49,7 +49,7 @@ export default function CreateListing() {
     };
 
     fetchListing();
-  }, []);
+  }, [params.listingId]);
 
   const handleImageSubmit = (e) => {
     if (files.length > 0 && files.length + formData.imageUrls.length < 7) {
@@ -156,6 +156,7 @@ export default function CreateListing() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify({
           ...formData,
           userRef: currentUser._id,

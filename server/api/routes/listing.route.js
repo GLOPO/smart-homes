@@ -9,11 +9,11 @@ router.post('/create',
   createListing);
 
 router.delete('/delete/:id', 
-  // verifyToken,
+  verifyToken,
    deleteListing)
 
 router.post('/update/:id', 
-  // verifyToken,
+  verifyToken,
    updateListing);
 
 router.get('/get/:id'
