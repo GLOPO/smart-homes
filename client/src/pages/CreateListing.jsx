@@ -1,12 +1,12 @@
 /* eslint-disable no-unused-vars */
 import { useState } from 'react';
-import {
-  getDownloadURL,
-  getStorage,
-  ref,
-  uploadBytesResumable,
-} from 'firebase/storage';
-import { app } from '../firebase';
+// import {
+//   getDownloadURL,
+//   getStorage,
+//   ref,
+//   uploadBytesResumable,
+// } from 'firebase/storage';
+// import { app } from '../firebase';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../services/apiConfig.js';
@@ -63,29 +63,18 @@ export default function CreateListing() {
   };
 
   const storeImage = async (file) => {
-    return new Promise((resolve, reject) => {
-      const storage = getStorage(app);
-      const fileName = new Date().getTime() + file.name;
-      const storageRef = ref(storage, fileName);
-      const uploadTask = uploadBytesResumable(storageRef, file);
-      uploadTask.on(
-        'state_changed',
-        (snapshot) => {
-          const progress =
-            (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          console.log(`Upload is ${progress}% done`);
-        },
-        (error) => {
-          reject(error);
-        },
-        () => {
-          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-            resolve(downloadURL);
-          });
-        }
-      );
-    });
-  };
+  const data = new FormData();
+  data.append('file', file);
+  data.append('upload_preset', 'smart-homes');
+
+  const res = await fetch(
+    'https://api.cloudinary.com/v1_1/zypyda2h/image/upload',
+    { method: 'POST', body: data }
+  );
+  const result = await res.json();
+  if (!res.ok) throw new Error(result.error?.message || 'Upload failed');
+  return result.secure_url;
+};
 
   const handleRemoveImage = (index) => {
     setFormData({
