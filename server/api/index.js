@@ -28,9 +28,11 @@ const allowedOrigins = [
   'http://localhost:5173',                  // Local Vite Dev
   'http://localhost:3000',                  // Local backend
   'http://127.0.0.1:5173',                  // Local IP
-  'https://smart-homes-ten.vercel.app'  ,  // Vercel
-  'https://www.caretakershub.org'           // Production
+  'https://smart-homes-ten.vercel.app',     // Vercel
+  'https://caretakershub.org',              // Production (Apex)
+  'https://www.caretakershub.org'           // Production (www)
 ];
+
 
 // 2. Configure CORS
 app.use(cors({
