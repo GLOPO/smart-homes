@@ -8,7 +8,7 @@ const cookieOptions = {
   httpOnly: true,
   secure: true,
   sameSite: "none",
-  maxAge: 3600000, // 1 hour
+  maxAge: 24 * 60 * 60 * 1000, // 1 hour
 };
 
 console.log("cookieOptions:", cookieOptions);
@@ -88,7 +88,12 @@ export const google = async (req, res, next) => {
 
 export const signOut = (req, res, next) => {
   try {
-    res.clearCookie("access_token");
+    res.clearCookie("access_token", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+});
+
     res.status(200).json({ message: "User signed out successfully" });
     
   } catch (error) {
