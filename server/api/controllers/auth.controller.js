@@ -7,9 +7,10 @@ import jwt from "jsonwebtoken";
 const cookieOptions = {
   httpOnly: true,
   secure: true,
-  sameSite: "none",
-  maxAge: 24 * 60 * 60 * 1000, // 1 hour
+  sameSite: "lax",
+  maxAge: 24 * 60 * 60 * 1000, // 24 hours
 };
+
 
 console.log("cookieOptions:", cookieOptions);
 
@@ -89,10 +90,16 @@ export const google = async (req, res, next) => {
 export const signOut = (req, res, next) => {
   try {
     res.clearCookie("access_token", {
-  httpOnly: true,
-  secure: true,
-  sameSite: "none",
-});
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+    });
+    res.status(200).json({ message: "User signed out successfully" });
+  } catch (error) {
+    next(error);
+  }
+};
+
 
     res.status(200).json({ message: "User signed out successfully" });
     
